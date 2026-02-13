@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🧭 Пищевой компас · рекомендации нутрициолога</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f2f8f0 0%, #e1f0da 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 12px 40px;
+        }
+
+        .test-card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(60, 80, 30, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 28px 18px;
+            border: 1px solid rgba(160, 200, 120, 0.3);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e3a2f;
+            margin-bottom: 8px;
+            padding-left: 6px;
+            flex-wrap: wrap;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #3a5e4a;
+            background: #eaf4e4;
+            padding: 12px 18px;
+            border-radius: 30px;
+            margin: 10px 0 25px 0;
+            line-height: 1.4;
+            border-left: 5px solid #7bb86c;
+            font-weight: 500;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .question-block {
+            background: white;
+            border-radius: 32px;
+            padding: 22px 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 14px rgba(90, 120, 70, 0.1);
+            transition: all 0.15s;
+            border: 1px solid rgba(160, 190, 140, 0.3);
+        }
+
+        .q-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1d4d3a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px dashed #c0dcb0;
+            padding-bottom: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 12px;
+            margin: 6px 0;
+            background: #f9fffa;
+            border-radius: 28px;
+            border: 1.5px solid transparent;
+            transition: 0.1s;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #1f3b2c;
+        }
+
+        .option:hover {
+            background: #f0fae9;
+            border-color: #a7cf9e;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #a1ba94;
+            border-radius: 50%;
+            margin-top: 2px;
+            background: white;
+            transition: 0.08s;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            border: 7px solid #3c7844;
+            background: white;
+        }
+
+        .fb-box {
+            background: #f2fbed;
+            border-radius: 24px;
+            padding: 14px 18px;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            border-left: 6px solid #9bc18b;
+            color: #1e422d;
+            box-shadow: inset 0 0 0 1px #d9ebcf;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .fb-header {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.85;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            color: #2d6841;
+        }
+
+        .result-area {
+            background: #e0f0da;
+            border-radius: 40px;
+            padding: 22px 22px;
+            margin: 20px 0 18px;
+            text-align: center;
+            border: 2px solid #7db07b;
+            box-shadow: inset 0 2px 5px #b5d8a8;
+        }
+
+        .result-score {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1b4b2b;
+            line-height: 1.2;
+        }
+
+        .result-emoji {
+            font-size: 2.5rem;
+            margin-right: 8px;
+        }
+
+        .result-description {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 8px 0 4px;
+            color: #1d422a;
+        }
+
+        .result-detailed {
+            font-size: 1rem;
+            color: #2b5738;
+            background: #f9fff6;
+            padding: 12px 16px;
+            border-radius: 36px;
+            margin-top: 14px;
+        }
+
+        /* новые стили для персонализированных рекомендаций */
+        .recommendations-block {
+            background: #fff9e8;
+            border-radius: 32px;
+            padding: 24px 22px;
+            margin: 22px 0 10px;
+            border: 2px solid #d4b97b;
+            box-shadow: 0 10px 20px rgba(120, 90, 40, 0.1);
+            text-align: left;
+        }
+
+        .rec-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4f3f1a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            border-bottom: 2px dotted #e7cf97;
+            padding-bottom: 14px;
+        }
+
+        .rec-list {
+            list-style: none;
+        }
+
+        .rec-list li {
+            font-size: 1rem;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            background: #fffef6;
+            border-radius: 50px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: 0 2px 6px #ede3c6;
+            border-left: 8px solid #b3d0a2;
+            color: #2f4620;
+        }
+
+        .rec-icon {
+            font-size: 1.7rem;
+            line-height: 1;
+        }
+
+        .rec-text {
+            flex: 1;
+        }
+
+        .buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 25px 0 10px;
+        }
+
+        .primary-btn {
+            background: #ffffffda;
+            backdrop-filter: blur(4px);
+            border: 2px solid #3f7a4c;
+            color: #1d5233;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 0 #2d613a;
+            transition: 0.08s;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            flex: 1 1 auto;
+            min-width: 200px;
+        }
+
+        .primary-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #2d613a;
+        }
+
+        .primary-btn.reset {
+            background: #f5fff0;
+            border-color: #6f9e7a;
+            box-shadow: 0 5px 0 #4f7b5b;
+        }
+
+        .footnote {
+            text-align: center;
+            color: #4b6d53;
+            font-size: 0.9rem;
+            margin-top: 18px;
+            background: #e2f0da;
+            padding: 10px 20px;
+            border-radius: 60px;
+        }
+
+        hr {
+            border: 1px solid #bcddae;
+            margin: 16px 0 8px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card" id="testContainer">
+        <h1>
+            <span>🧭 Пищевой компас</span>
+            <span style="font-size: 1.6rem;">🥑</span>
+        </h1>
+        <div class="subhead">
+            👩‍⚕️ 10 вопросов · персональные рекомендации нутрициолога после результата
+        </div>
+
+        <!-- динамические вопросы -->
+        <div id="questionsRoot"></div>
+
+        <!-- Блок результата (краткий) и рекомендации -->
+        <div id="resultBlock" style="display: none;"></div>
+
+        <!-- Кнопки: результат и сброс -->
+        <div class="buttons-row">
+            <button class="primary-btn" id="showResultBtn">
+                <span>📊</span> Узнать результат <span>🔍</span>
+            </button>
+            <button class="primary-btn reset" id="resetTestBtn">
+                <span>🔄</span> Пройти снова <span>✨</span>
+            </button>
+        </div>
+
+        <div class="footnote">
+            🌱 твой рацион — твоя энергия · персональные рекомендации внутри
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const questionsData = [
+                {
+                    q: "☀️ Как часто ты завтракаешь?",
+                    options: [
+                        "А) Каждый день, примерно в одно и то же время. Завтрак для меня — обязательный прием пищи.",
+                        "Б) 4–5 раз в неделю. Если не успеваю, могу выпить кофе и перекусить позже.",
+                        "В) Редко, 1–2 раза в неделю или никогда. Утром есть не хочется, первый прием пищи у меня в обед."
+                    ],
+                    feedback: {
+                        A: "🚀 Отлично! Регулярный завтрак помогает запустить работу пищеварительной системы и стабилизировать уровень сахара после ночного голодания.",
+                        B: "☕ Неплохо, но старайся не пропускать утренний прием пищи. Даже легкий завтрак (например, йогурт с горстью ягод) лучше, чем просто кофе.",
+                        C: "🌙 Твой организм работает в «стрессовом» режиме. Пропуск завтрака часто ведет к перееданию вечером. Попробуй начинать с легких блюд — омлета или творога."
+                    }
+                },
+                {
+                    q: "🥗 Из чего обычно состоит твой обед?",
+                    options: [
+                        "А) Из белка (мясо/рыба/птица/бобовые), сложных углеводов (гречка, бурый рис, картофель) и порции овощей.",
+                        "Б) Это что-то сытное: суп, или макароны с сыром, или пельмени. Овощи бывают, но не всегда.",
+                        "В) Часто обед — это бутерброд, сэндвич, пицца или фастфуд. 🍕 Либо я просто перекусываю на ходу."
+                    ],
+                    feedback: {
+                        A: "🏆 Идеальная формула! Сочетание белка и клетчатки (овощей) обеспечивает длительное насыщение и не вызывает резких скачков сахара в крови.",
+                        B: "🥒 Хорошая основа, но постарайся добавить в тарелку принцип «половина объема — овощи». Это добавит витаминов и поможет пищеварению.",
+                        C: "😟 Такой обед дает быструю энергию, за которой следует упадок сил и голод. Старайся хотя бы 3 раза в неделю готовить полноценную еду."
+                    }
+                },
+                {
+                    q: "🍎🥦 Сколько порций овощей и фруктов (кроме картофеля) ты съедаешь в день?",
+                    options: [
+                        "А) 5 и более порций.",
+                        "Б) 2–4 порции.",
+                        "В) 1 порция или вообще не ем."
+                    ],
+                    feedback: {
+                        A: "💚 Великолепно! Твой организм получает максимум клетчатки, витаминов и антиоксидантов. Это фундамент долголетия и хорошего иммунитета.",
+                        B: "👣 Ты на верном пути. Постарайся добавить еще один овощной перекус или делать салат к ужину, чтобы достичь «золотого стандарта» в 400–500 граммах в день.",
+                        C: "⚠️ Организму не хватает «щетки» для кишечника (клетчатки). Это может вызывать запоры и чувство тяжести. Попробуй добавлять овощи к привычным блюдам."
+                    }
+                },
+                {
+                    q: "🐟 Как часто на твоем столе появляется жирная рыба (скумбрия, сельдь, лосось) или морепродукты?",
+                    options: [
+                        "А) Не реже 2 раз в неделю.",
+                        "Б) Примерно 1 раз в неделю.",
+                        "В) Очень редко или никогда, я не любитель рыбы."
+                    ],
+                    feedback: {
+                        A: "🧠💪 Прекрасно! Ты обеспечиваешь мозг и клетки Омега-3 жирными кислотами.",
+                        B: "👍 Хорошая частота. Старайся поддерживать ритм. Можно добавить морскую капусту.",
+                        C: "🤔 Стоит задуматься об Омега-3 (добавки или семена чиа/льна). Поищи «свой» рецепт рыбы."
+                    }
+                },
+                {
+                    q: "🫒 Какие жиры ты чаще всего используешь для приготовления пищи и для заправки салатов?",
+                    options: [
+                        "А) Для жарки — топленое масло или рафинированное кокосовое/оливковое. Для салатов — нерафинированное оливковое.",
+                        "Б) В основном подсолнечное рафинированное масло, иногда майонез.",
+                        "В) Маргарин, спред, или использую одно и то же масло для всего."
+                    ],
+                    feedback: {
+                        A: "👨‍🍳 Отличный подход! Защита от транс-жиров и канцерогенов.",
+                        B: "🇬🇷 Неплохо, добавьте оливковое нерафинированное для салатов.",
+                        C: "🛑 Риск для здоровья. Минимизируйте жарку, используйте разные масла."
+                    }
+                },
+                {
+                    q: "🍰 Как часто ты ешь сладкое (конфеты, пирожные, булочки, сахар в чае) осознанно?",
+                    options: [
+                        "А) Позволяю себе десерт 2–3 раза в неделю, небольшими порциями, с удовольствием. 😊",
+                        "Б) Могу съесть что-то сладкое каждый день, но стараюсь ограничивать.",
+                        "В) Сладкое — важная часть рациона. Могу съесть плитку шоколада за раз."
+                    ],
+                    feedback: {
+                        A: "💖 Здоровые отношения с едой! Сахар не под запретом, контроль соблюдается.",
+                        B: "🍬 Возможно, не хватает сложных углеводов. Попробуй заменить на фрукты.",
+                        C: "🔥 Избыток сахара перегружает организм. Убирай сахар из напитков постепенно."
+                    }
+                },
+                {
+                    q: "💧 Сколько воды (чистой, без газа) ты выпиваешь в день?",
+                    options: [
+                        "А) 1,5–2 литра, всегда есть бутылка воды на столе.",
+                        "Б) Стараюсь пить, но получается около 1 литра или меньше.",
+                        "В) Воду почти не пью, в основном чай, кофе или соки/газировка. 🥤"
+                    ],
+                    feedback: {
+                        A: "🌊 Прекрасная привычка! Вода питает клетки и даёт энергию.",
+                        B: "🎯 Цель хорошая. Добавь ещё стакан — напоминай себе.",
+                        C: "🤕 Риск обезвоживания. Начни день со стакана воды."
+                    }
+                },
+                {
+                    q: "🥩 Как часто ты ешь обработанные продукты: колбасы, сосиски, магазинные соусы?",
+                    options: [
+                        "А) Очень редко, только если нет выбора. Предпочитаю цельное мясо.",
+                        "Б) Пару раз в неделю могу купить сосиски или добавить майонез.",
+                        "В) Практически каждый день. Это быстро и доступно."
+                    ],
+                    feedback: {
+                        A: "🥇 Минимум скрытой соли, сахара, добавок. Прекрасно!",
+                        B: "⚖️ Нормально, но читай состав. Майонез заменяй сметаной/йогуртом.",
+                        C: "🧂 Много соли и добавок — нагрузка на печень. Готовь на 2 дня вперёд."
+                    }
+                },
+                {
+                    q: "🤔 Чувствуешь ли ты тяжесть, сонливость или вздутие после еды?",
+                    options: [
+                        "А) Нет, обычно чувствую легкость и прилив сил. ⚡️",
+                        "Б) Иногда бывает, если переем или съем жирное/жареное.",
+                        "В) Да, практически после каждого приема пищи дискомфорт."
+                    ],
+                    feedback: {
+                        A: "⏰ ЖКТ в порядке, отличная чувствительность.",
+                        B: "🍳 Редкие реакции на тяжёлую еду — в пределах нормы.",
+                        C: "🆘 Сигнал о стрессе ЖКТ. Стоит обратиться к врачу."
+                    }
+                },
+                {
+                    q: "🌈 Насколько разнообразен твой рацион?",
+                    options: [
+                        "А) Стараюсь каждую неделю покупать разные крупы, овощи, мясо, рыбу.",
+                        "Б) Есть «джентльменский набор» продуктов, меняю редко.",
+                        "В) Рацион очень ограничен, ем одно и то же каждый день."
+                    ],
+                    feedback: {
+                        A: "🎉 Браво! Разнообразие = все витамины и здоровый микробиом.",
+                        B: "😴 Стабильно, но добавь один новый продукт в неделю.",
+                        C: "📉 Риск дефицитов. Постепенно расширяй рацион."
+                    }
+                }
+            ];
+
+            const root = document.getElementById('questionsRoot');
+            const resetBtn = document.getElementById('resetTestBtn');
+            const showResultBtn = document.getElementById('showResultBtn');
+            const resultBlock = document.getElementById('resultBlock');
+
+            let selectedAnswers = new Array(questionsData.length).fill(null);
+
+            // ---- генерация персонализированных рекомендаций ----
+            function generateRecommendations() {
+                const recs = [];
+                // вопрос 1: завтрак
+                if (selectedAnswers[0] === 'C') recs.push({icon:'☀️', text:'Добавь легкий завтрак: омлет, тост с авокадо или йогурт с ягодами — это даст энергию на утро.'});
+                else if (selectedAnswers[0] === 'B') recs.push({icon:'☕', text:'Постарайся не заменять завтрак только кофе. Добавь что-то белковое или цельнозерновое.'});
+
+                // вопрос 2: обед
+                if (selectedAnswers[1] === 'C') recs.push({icon:'🥗', text:'Обед из фастфуда не насыщает надолго. Попробуй готовить простые обеды: запеченная курица + гречка + овощи.'});
+                else if (selectedAnswers[1] === 'B') recs.push({icon:'🥦', text:'В обед старайся заполнять половину тарелки овощами. Это улучшит пищеварение.'});
+
+                // вопрос 3: овощи/фрукты
+                if (selectedAnswers[2] === 'C') recs.push({icon:'🍅', text:'Овощей совсем мало. Начни с одного яблока или горсти помидоров черри в день.'});
+                else if (selectedAnswers[2] === 'B') recs.push({icon:'🥕', text:'Увеличь порцию овощей до 400-500 г в день. Добавляй овощи в каждый прием пищи.'});
+
+                // вопрос 4: рыба
+                if (selectedAnswers[3] === 'C') recs.push({icon:'🐟', text:'Омега-3 крайне важны. Включи рыбу 2 раза в неделю или рассмотри добавки (крилевый/льняное масло).'});
+                else if (selectedAnswers[3] === 'B') recs.push({icon:'🐠', text:'Рыба 1 раз в неделю — хорошо, но для нормы Омега-3 лучше 2 порции. Добавь скумбрию или сельдь.'});
+
+                // вопрос 5: жиры
+                if (selectedAnswers[4] === 'C') recs.push({icon:'🫒', text:'Откажись от маргарина и спредов. Для салатов купи оливковое масло, для жарки — топленое или кокосовое.'});
+                else if (selectedAnswers[4] === 'B') recs.push({icon:'🧈', text:'Замени майонез на сметану 15% или греческий йогурт с горчицей. Добавь нерафинированное масло.'});
+
+                // вопрос 6: сладкое
+                if (selectedAnswers[5] === 'C') recs.push({icon:'🍭', text:'Сладкое в больших количествах вредит. Убирай сахар из чая, выбирай десерты на основе творога или фруктов.'});
+                else if (selectedAnswers[5] === 'B') recs.push({icon:'🍎', text:'Частая тяга к сладкому — возможно, не хватает сложных углеводов. Убедись, что в обед есть каши/картофель/бобовые.'});
+
+                // вопрос 7: вода
+                if (selectedAnswers[6] === 'C') recs.push({icon:'💧', text:'Пей чистую воду! Начни со стакана утром, носи бутылку с собой. Чай и кофе не заменяют воду.'});
+                else if (selectedAnswers[6] === 'B') recs.push({icon:'🚰', text:'Твоя норма около 1.5-2 л. Добавь еще пару стаканов воды в течение дня.'});
+
+                // вопрос 8: полуфабрикаты
+                if (selectedAnswers[7] === 'C') recs.push({icon:'🥫', text:'Полуфабрикаты содержат много соли и добавок. Попробуй готовить мясо/курицу порционно и замораживать — это так же быстро.'});
+                else if (selectedAnswers[7] === 'B') recs.push({icon:'🍗', text:'Сократи колбасы и майонез. Используй запеченное мясо и домашние соусы.'});
+
+                // вопрос 9: жкт
+                if (selectedAnswers[8] === 'C') recs.push({icon:'🤰', text:'Тяжесть после еды — знак, что ЖКТ перегружен. Попробуй есть медленнее, уменьши порции и жирность. Возможно, нужно исключить непереносимые продукты.'});
+
+                // вопрос 10: разнообразие
+                if (selectedAnswers[9] === 'C') recs.push({icon:'🌈', text:'Однообразный рацион ведет к дефицитам. Раз в неделю покупай новый овощ, крупу или вид рыбы.'});
+                else if (selectedAnswers[9] === 'B') recs.push({icon:'🌽', text:'Пробуй новые продукты. Замени привычную гречку на киноа или булгур, добавь батат.'});
+
+                // дополнительные универсальные, если ответов C много
+                const countC = selectedAnswers.filter(a => a === 'C').length;
+                if (countC >= 5 && !recs.some(r => r.icon.includes('👩‍⚕️'))) {
+                    recs.push({icon:'🧑‍⚕️', text:'У тебя много ответов «В». Не пытайся изменить всё сразу. Выбери 1-2 совета и внедряй их месяц.'});
+                }
+
+                // если всё супер, поощрение
+                const countA = selectedAnswers.filter(a => a === 'A').length;
+                if (countA >= 8 && recs.length === 0) {
+                    recs.push({icon:'🏅', text:'Твой рацион близок к идеальному! Продолжай в том же духе, следи за разнообразием.'});
+                } else if (countA >= 6 && recs.length < 3) {
+                    recs.push({icon:'🌟', text:'У тебя отличные привычки. Обрати внимание на зоны роста выше и поддерживай баланс.'});
+                }
+
+                return recs;
+            }
+
+            function countAnswers() {
+                let countA = 0, countB = 0, countC = 0;
+                for (let ans of selectedAnswers) {
+                    if (ans === 'A') countA++;
+                    else if (ans === 'B') countB++;
+                    else if (ans === 'C') countC++;
+                }
+                return { countA, countB, countC };
+            }
+
+            function generateResultText() {
+                const { countA, countB, countC } = countAnswers();
+                const totalAnswered = countA + countB + countC;
+                let emoji = '', title = '', desc = '';
+
+                if (countA >= 7) {
+                    emoji = '🏆🌟'; title = 'Зелёный уровень'; desc = 'Твой рацион близок к идеалу! Ты осознанно подходишь к питанию.';
+                } else if (countB >= 5 || (countA + countB >= 6 && countC < 4)) {
+                    emoji = '🌱👍'; title = 'Хорошая база'; desc = 'Ты на правильном пути. Небольшие коррективы сделают питание ещё лучше.';
+                } else if (countC >= 5) {
+                    emoji = '⚠️🌿'; title = 'Зона внимания'; desc = 'Рацион требует пересмотра. Начни с малого: вода, завтрак, овощи.';
+                } else {
+                    if (countA >= 4 && countC <= 3) {
+                        emoji = '🍃👍'; title = 'Неплохо, но есть потенциал'; desc = 'Ты уже многое делаешь правильно. Добавь разнообразия и овощей.';
+                    } else {
+                        emoji = '🧐🌿'; title = 'Смешанный тип'; desc = 'Есть как здоровые привычки, так и зоны роста. Обрати внимание на обратную связь.';
+                    }
+                }
+                const details = `✅ А: ${countA}  ·  ⚖️ Б: ${countB}  ·  ⚠️ В: ${countC}`;
+                return { emoji, title, desc, details, totalAnswered };
+            }
+
+            function displayResult() {
+                const { emoji, title, desc, details, totalAnswered } = generateResultText();
+                const recommendations = generateRecommendations();
+
+                let recHTML = '';
+                if (recommendations.length > 0) {
+                    let items = '';
+                    recommendations.forEach(r => {
+                        items += `<li><span class="rec-icon">${r.icon}</span><span class="rec-text">${r.text}</span></li>`;
+                    });
+                    recHTML = `<div class="recommendations-block"><div class="rec-title"><span>📋 Персональные рекомендации</span> <span>🧑‍⚕️</span></div><ul class="rec-list">${items}</ul></div>`;
+                } else {
+                    recHTML = `<div class="recommendations-block"><div class="rec-title"><span>✅ Отличная работа!</span> <span>🌿</span></div><p style="padding:10px; background:#f5ffe0; border-radius:40px;">Твой рацион уже очень сбалансирован. Так держать!</p></div>`;
+                }
+
+                const fullHTML = `
+                    <div class="result-area">
+                        <div class="result-score">
+                            <span class="result-emoji">${emoji}</span> ${totalAnswered}/10
+                        </div>
+                        <div class="result-description">${title}</div>
+                        <div class="result-detailed">${desc}<br>📊 ${details}</div>
+                    </div>
+                    ${recHTML}
+                `;
+                resultBlock.innerHTML = fullHTML;
+                resultBlock.style.display = 'block';
+                resultBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function renderTest() {
+                let htmlString = '';
+                for (let i = 0; i < questionsData.length; i++) {
+                    const q = questionsData[i];
+                    const selected = selectedAnswers[i];
+                    htmlString += `<div class="question-block" id="q-${i}">`;
+                    htmlString += `<div class="q-title">${q.q}</div>`;
+
+                    for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+                        const optText = q.options[optIdx];
+                        const optLetter = String.fromCharCode(65 + optIdx);
+                        const isChecked = (selected === optLetter);
+                        htmlString += `<label class="option">`;
+                        htmlString += `<input type="radio" name="q${i}" value="${optLetter}" ${isChecked ? 'checked' : ''} data-qidx="${i}" data-optletter="${optLetter}">`;
+                        htmlString += `<span>${optText}</span>`;
+                        htmlString += `</label>`;
+                    }
+
+                    if (selected) {
+                        const feedbackText = q.feedback[selected];
+                        if (feedbackText) {
+                            htmlString += `<div class="fb-box">`;
+                            htmlString += `<div class="fb-header"><span>📌 обратная связь</span> <span>🧑‍⚕️</span></div>`;
+                            htmlString += `${feedbackText}`;
+                            htmlString += `</div>`;
+                        }
+                    }
+                    htmlString += `</div>`;
+                }
+                root.innerHTML = htmlString;
+
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const qIdx = parseInt(e.target.dataset.qidx);
+                        const letter = e.target.dataset.optletter;
+                        if (selectedAnswers[qIdx] !== letter) {
+                            selectedAnswers[qIdx] = letter;
+                            renderTest();
+                            resultBlock.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            function resetTest() {
+                selectedAnswers = new Array(questionsData.length).fill(null);
+                renderTest();
+                resultBlock.style.display = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            showResultBtn.addEventListener('click', displayResult);
+            resetBtn.addEventListener('click', resetTest);
+
+            renderTest();
+        })();
+    </script>
+</body>
+</html>
